@@ -1,0 +1,81 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: rgb(183, 183, 183);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+header {
+    background-color: rgb(16, 16, 63)
+}
+
+h1 {
+    color: white;
+    padding: 1.5rem;
+    
+}
+
+h2 {
+    margin-block: 0.5rem;
+}
+
+p {
+    font-size: 1rem;
+}
+
+.container {
+    max-width: 960px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background-color: white;
+
+}
+
+
+section {
+    display: block;
+    margin: 1.5rem auto;
+    padding-inline: 1.5rem;
+    max-width: 600px;
+
+}
+
+
+fieldset {
+
+    border-radius: 5px;
+    border: none;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-block: 0.5rem;
+}
+
+input[type="text"],
+select {
+    border-radius: 5px;
+    width: 100%;
+    padding: 10px;
+}
+
+.addButton {
+    margin-top: 1rem;
+    padding: 10px 15px;
+    font-size: 1rem;
+    background-color: rgb(113, 113, 113);
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.addButton:hover {
+    background-color: rgb(63, 63, 63);
+    ;
+
+}
