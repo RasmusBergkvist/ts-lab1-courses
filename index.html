@@ -1,13 +1,54 @@
 <!doctype html>
 <html lang="sv">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kurslista</title>
-  </head>
-  <body>
-    <div id="courseList"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurslista</title>
+</head>
+<header>
+  <h1>Min kurslista</h1>
+</header>
+
+<body>
+  <main>
+    <section>
+      <h2>Lägg till kurs</h2>
+      <p>Här lägger du till dina kurser.</p>
+
+      <form id="form">
+        <fieldset>
+          <legend>Kursuppgifter</legend>
+          <label for="coursecode">Kurs</label>
+          <input type="text" id="coursecode" name="coursecode" placeholder="Ex. DT208G">
+
+          <label for="coursename">Kurs</label>
+          <input type="text" id="coursename" name="coursename" placeholder="Ex. Programmering i TypeScript">
+
+          <label for="syllabus">Kursplan</label>
+          <input type="syllabus" id="syllabus" name="syllabus" placeholder="Länk till kursplan">
+
+          <label for="progression">Progression</label>
+          <select id="progression" name="progression">
+            <option value="">Välj progression</option>
+            <option value="A">A</option>
+            <option value="B">B</option>
+            <option value="C">C</option>
+          </select>
+        </fieldset>
+      </form>
+      <button type="submit" id="addButton" name="add" value="Lägg till kurs">Lägg till kurs</button>
+    </section>
+
+    <div id="courseList">
+
+<!-- Här skrivs kursinformationen ut -->
+
+    </div>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
 </html>
