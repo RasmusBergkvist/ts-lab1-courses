@@ -6,10 +6,10 @@ import './style.css'
 //Skapar inferface till kursuppgifterna.
 interface CourseInfo {
     coursecode: string,
-    coursename: string, 
+    coursename: string,
     progression: string,
     syllabus: string
-} 
+}
 
 //Lagra kurserna i en array
 let courses: CourseInfo[];
@@ -18,7 +18,7 @@ let courses: CourseInfo[];
 const loadCourses = localStorage.getItem("courses");
 
 //Om lagrade kurser finns omvandlas JSON till JS-data. Om inga kurser finns lagrade skapa en tom array.
-if(loadCourses) {
+if (loadCourses) {
     courses = JSON.parse(loadCourses);
 } else {
     courses = [];
@@ -33,32 +33,89 @@ courseForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
 
-//Hämtar input- och select från DOM.
-const courseCodeInput = document.getElementById("coursecode") as HTMLInputElement;
-const courseNameInput = document.getElementById("coursename") as HTMLInputElement;
-const syllabusInput = document.getElementById("syllabus") as HTMLInputElement;
-const progressionInput = document.getElementById("progression") as HTMLSelectElement;
+    //Hämtar input- och select från DOM.
+    const courseCodeInput = document.getElementById("coursecode") as HTMLInputElement;
+    const courseNameInput = document.getElementById("coursename") as HTMLInputElement;
+    const syllabusInput = document.getElementById("syllabus") as HTMLInputElement;
+    const progressionInput = document.getElementById("progression") as HTMLSelectElement;
+
+    //Hämtar span till felmeddelande från DOM
+    const courseCodeError = document.getElementById("coursecode-error") as HTMLSpanElement;
+    const courseNameError = document.getElementById("coursename-error") as HTMLSpanElement;
+    const syllabusError = document.getElementById("syllabus-error") as HTMLSpanElement;
+    const progressionError = document.getElementById("progression-error") as HTMLSpanElement;
 
 
-//Skapar ett nytt kursobjekt med värden från input och select
-const newCourse: CourseInfo = {
-    coursecode: courseCodeInput.value,
-    coursename: courseNameInput.value,
-    syllabus: syllabusInput.value,
-    progression: progressionInput.value
-}
+    //Valdering
+    let error: boolean = false;
 
-//Lägger till kurs i array
-courses.push(newCourse);
+    ///Rensar felmeddelande
+    courseCodeError.textContent = "";
+    courseNameError.textContent = "";
+    syllabusError.textContent = "";
+    progressionError.textContent = "";
 
-//Lägger till i local Storage
-localStorage.setItem("courses",JSON.stringify(courses));
+//Kontroll att fältet är inte är tomt. Även kontroll att kurskod innehåller 6 tecken.
+    if (!courseCodeInput.value || courseCodeInput.value.length !== 6) {
+        courseCodeError.textContent = "Du måste fylla i kurskod (6 tecken).";
+        error = true;
+    } else  {
+        //Kontrollera så att kurskoden inte redan är inlagd.
+        for (const course of courses) {
+            if (course.coursecode.toLowerCase() === courseCodeInput.value.toLowerCase()) {
+                courseCodeError.textContent = "Kurskoden är redan inlagd.";
+                error = true;
+            }
+        }
+    }
 
-//Rensar värdena från fältet
-courseCodeInput.value = "";
-courseNameInput.value = "";
-syllabusInput.value = "";
-progressionInput.value = "";
+    if (!courseNameInput.value) {
+        courseNameError.textContent = "Du måste fylla i kursnamn.";
+        error = true;
+    } else {
+         //Kontrollera så att kursnamet inte redan är inlagd.
+        for (const course of courses) {
+            if (course.coursename.toLowerCase() === courseNameInput.value.toLowerCase()) {
+                courseNameError.textContent = "Kursnamnet finns redan inlagt."
+            }
+        }
+    }
+
+    if (!syllabusInput.value) {
+        syllabusError.textContent = "Du måste fylla url till kursplan.";
+        error = true;
+    }
+
+    if (!progressionInput.value) {
+        progressionError.textContent = "Du måste välja progression.";
+        error = true;
+    }
+
+    if (error) {
+        return;
+    }
+
+
+    //Skapar ett nytt kursobjekt med värden från input och select
+    const newCourse: CourseInfo = {
+        coursecode: courseCodeInput.value,
+        coursename: courseNameInput.value,
+        syllabus: syllabusInput.value,
+        progression: progressionInput.value
+    }
+
+    //Lägger till kurs i array
+    courses.push(newCourse);
+
+    //Lägger till i local Storage
+    localStorage.setItem("courses", JSON.stringify(courses));
+
+    //Rensar värdena från fältet
+    courseCodeInput.value = "";
+    courseNameInput.value = "";
+    syllabusInput.value = "";
+    progressionInput.value = "";
+
 
 
 });

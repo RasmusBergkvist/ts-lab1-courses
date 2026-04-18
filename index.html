@@ -21,15 +21,20 @@
         <form id="courseForm">
           <fieldset>
             <label for="coursecode">Kurskod</label>
+            <span id="coursecode-error" class="error"></span>
             <input type="text" id="coursecode" name="coursecode" placeholder="Ex. DT208G">
 
+
             <label for="coursename">Kursnamn</label>
+            <span id="coursename-error" class="error"></span>
             <input type="text" id="coursename" name="coursename" placeholder="Ex. Programmering i TypeScript">
 
             <label for="syllabus">Kursplan</label>
+            <span id="syllabus-error" class="error"></span>
             <input type="text" id="syllabus" name="syllabus" placeholder="Länk till kursplan">
 
             <label for="progression">Progression</label>
+            <span id="progression-error" class="error"></span>
             <select id="progression" name="progression">
               <option value="">Välj progression</option>
               <option value="A">A</option>
@@ -37,11 +42,12 @@
               <option value="C">C</option>
             </select>
 
-            <button type="submit" id="addButton" class="addButton" name="add" value="Lägg till kurs">Lägg till kurs</button>
+            <button type="submit" id="addButton" class="addButton" name="add" value="Lägg till kurs">Lägg till
+              kurs</button>
           </fieldset>
-          
+
         </form>
-        
+
       </section>
 
       <div id="courseList">
