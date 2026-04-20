@@ -116,6 +116,34 @@ courseForm.addEventListener("submit", (event) => {
     syllabusInput.value = "";
     progressionInput.value = "";
 
-
-
 });
+
+/* Skriva ut kurserna till DOM */ 
+
+//Hämtar DIV-element från DOM.
+let courseList = document.getElementById("courselist") as HTMLDivElement;
+
+
+function printCourseList():void {
+    if(!courses) {
+    return;
+    }
+
+    courseList.innerHTML = "";
+
+    courses.forEach((course) => {
+        courseList.innerHTML += `
+        <article>
+        <h3>${course.coursename}</h3>
+        <p><strong>Kurskod:</strong> ${course.coursecode.toUpperCase()}</p>
+        <p><strong>Progression:</strong> ${course.progression}</p>
+        <div class="links"><a href="${course.syllabus}" class="syllabus-link">Kursplan</a>  <button class="delete-button">Radera kurs</button></div>
+        </article>
+        `
+        
+    });
+
+}
+
+printCourseList();
+let deleteButton = document.getElementById("deleteButton") as HTMLButtonElement;
